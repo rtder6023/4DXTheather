@@ -1,0 +1,213 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=1920, initial-scale=1.0, user-scalable=no"
+    />
+    <title>4DX 영상관 좌석예약시스템</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;900&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="css/styles.css" />
+  </head>
+  <body>
+    <div class="kiosk" id="kiosk">
+      <section class="screen screen--active" data-screen="home">
+        <header class="top-bar">
+          <p class="top-bar__system">4DX 영상관 좌석예약시스템</p>
+        </header>
+
+        <div class="datetime-block">
+          <p class="datetime-block__date" id="homeDate"></p>
+          <p class="datetime-block__time" id="homeTime"></p>
+        </div>
+
+        <div class="home-center">
+          <div class="home-logo">
+            <span class="home-logo__4dx">4DX</span>
+            <span class="home-logo__sub">영상관</span>
+          </div>
+          <h1 class="home-title">좌석예약시스템</h1>
+          <button class="btn-start" data-go="schedule">START</button>
+        </div>
+
+        <footer class="brand-footer">
+          <img
+            src="https://i.namu.wiki/i/QcdQ9RDH-AFD-AL_7SiXIh4A3t3I24BoBBWGUFfbC6u3AkW2q2yOTgyi_ugZ8wG8_wCcnDmI8hwcV3YOaZc9GD3MWB56QpJn-3VEWZunJqrvxN7Dpu6TbDKmqjmr4ZYp7vP1f5XlxRnWGrMp9yrZEA.svg"
+            style="height: 50px"
+          />
+        </footer>
+      </section>
+
+      <section class="screen" data-screen="schedule">
+        <header class="page-header">
+          <h1 class="page-header__title">4DX 영상관 좌석예약시스템</h1>
+          <button class="btn-close" data-go="home" aria-label="돌아가기">
+            <span class="btn-close__icon">✕</span> 돌아가기
+          </button>
+        </header>
+
+        <div class="panel panel--schedule">
+          <div class="datetime-block datetime-block--in-panel">
+            <p class="datetime-block__date" data-date></p>
+            <p class="datetime-block__time" data-time></p>
+          </div>
+
+          <div class="schedule-grid" id="scheduleGrid"></div>
+          <p class="schedule-empty" id="scheduleEmpty" hidden>
+            오늘 예정된 상영이 없습니다.
+          </p>
+        </div>
+
+        <footer class="brand-footer">
+          <img
+            src="https://i.namu.wiki/i/QcdQ9RDH-AFD-AL_7SiXIh4A3t3I24BoBBWGUFfbC6u3AkW2q2yOTgyi_ugZ8wG8_wCcnDmI8hwcV3YOaZc9GD3MWB56QpJn-3VEWZunJqrvxN7Dpu6TbDKmqjmr4ZYp7vP1f5XlxRnWGrMp9yrZEA.svg"
+            style="height: 50px"
+          />
+        </footer>
+      </section>
+
+      <section class="screen" data-screen="seat">
+        <header class="page-header page-header--seat">
+          <h1 class="page-header__title">4DX 영상관 좌석예약시스템</h1>
+          <div class="seat-stats">
+            <span>총 좌석수 <strong id="statTotal">92</strong></span>
+            <span>사용 중 <strong id="statUsed">0</strong></span>
+            <span class="seat-stats__avail"
+              ><strong id="statAvail">92</strong>석 이용가능</span
+            >
+          </div>
+          <button
+            class="btn-close btn-close--icon"
+            data-go="schedule"
+            aria-label="돌아가기"
+          >
+            ✕
+          </button>
+        </header>
+
+        <div class="seat-layout">
+          <aside class="seat-sidebar">
+            <div class="datetime-block datetime-block--sidebar">
+              <p class="datetime-block__date" data-date></p>
+              <p class="datetime-block__time" data-time></p>
+            </div>
+
+            <div class="session-info" id="sessionInfo"></div>
+
+            <div class="seat-legend">
+              <div class="seat-legend__item">
+                <i class="legend-box legend-box--available"></i>
+                <span>예약가능한 좌석</span>
+              </div>
+              <div class="seat-legend__item">
+                <i class="legend-box legend-box--reserved"></i>
+                <span>예약된 좌석</span>
+              </div>
+              <div class="seat-legend__item">
+                <i class="legend-box legend-box--selected"></i>
+                <span>선택한 좌석</span>
+              </div>
+              <div class="seat-legend__item">
+                <i class="legend-box legend-box--unavailable"></i>
+                <span>선택 불가한 좌석</span>
+              </div>
+            </div>
+
+            <button class="btn-print" id="btnPrint" disabled>
+              좌석 출력하기
+            </button>
+          </aside>
+
+          <main class="seat-main">
+            <div class="screen-bar">SCREEN</div>
+            <div class="seat-map" id="seatMap"></div>
+          </main>
+        </div>
+
+        <footer class="brand-footer">
+          <img
+            src="https://i.namu.wiki/i/QcdQ9RDH-AFD-AL_7SiXIh4A3t3I24BoBBWGUFfbC6u3AkW2q2yOTgyi_ugZ8wG8_wCcnDmI8hwcV3YOaZc9GD3MWB56QpJn-3VEWZunJqrvxN7Dpu6TbDKmqjmr4ZYp7vP1f5XlxRnWGrMp9yrZEA.svg"
+            style="height: 50px"
+          />
+        </footer>
+      </section>
+
+      <section class="screen" data-screen="complete">
+        <div class="complete-panel">
+          <div class="complete-icon">✓</div>
+          <h2 class="complete-title">예약이 완료되었습니다</h2>
+          <p class="complete-desc" id="completeDesc"></p>
+          <button class="btn-start btn-start--solid" data-go="home">
+            처음으로
+          </button>
+        </div>
+        <footer class="brand-footer">
+          <img
+            src="https://i.namu.wiki/i/QcdQ9RDH-AFD-AL_7SiXIh4A3t3I24BoBBWGUFfbC6u3AkW2q2yOTgyi_ugZ8wG8_wCcnDmI8hwcV3YOaZc9GD3MWB56QpJn-3VEWZunJqrvxN7Dpu6TbDKmqjmr4ZYp7vP1f5XlxRnWGrMp9yrZEA.svg"
+            style="height: 50px"
+          />
+        </footer>
+      </section>
+    </div>
+
+    <div class="modal-overlay" id="confirmModal" hidden>
+      <div
+        class="modal"
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="modalTitle"
+      >
+        <button class="modal__close" id="modalClose" aria-label="닫기">
+          ✕
+        </button>
+        <h2 class="modal__title" id="modalTitle">D-1 외 1 좌석</h2>
+        <div class="modal__icon">
+          <svg viewBox="0 0 64 64" fill="none" width="72" height="72">
+            <path
+              d="M12 44V28c0-4 3-7 7-7h26c4 0 7 3 7 7v16"
+              stroke="#999"
+              stroke-width="2"
+            />
+            <rect
+              x="8"
+              y="44"
+              width="48"
+              height="8"
+              rx="2"
+              stroke="#999"
+              stroke-width="2"
+            />
+            <path
+              d="M20 21V16M44 21V16"
+              stroke="#999"
+              stroke-width="2"
+              stroke-linecap="round"
+            />
+          </svg>
+        </div>
+        <p class="modal__message">예약을 진행하시겠습니까?</p>
+        <div class="modal__actions">
+          <button class="modal__btn modal__btn--cancel" id="modalCancel">
+            취소
+          </button>
+          <button class="modal__btn modal__btn--confirm" id="modalConfirm">
+            확인
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <div class="toast" id="toast" hidden></div>
+
+    <script src="js/movieStore.js"></script>
+    <script src="js/data.js"></script>
+    <script src="js/seatStore.js"></script>
+    <script src="js/app.js"></script>
+  </body>
+</html>

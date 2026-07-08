@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>4DX 관리자</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;900&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="css/admin.css" />
+  </head>
+  <body>
+    <div class="admin-layout">
+      <aside class="admin-sidebar">
+        <div class="admin-sidebar__brand">
+          <span class="admin-sidebar__logo">4DX</span>
+          <span>관리자</span>
+        </div>
+        <nav class="admin-nav">
+          <button
+            class="admin-nav__item admin-nav__item--active"
+            data-tab="schedule"
+          >
+            스케줄 관리
+          </button>
+          <button class="admin-nav__item" data-tab="stats">
+            방문인원 통계
+          </button>
+          <button class="admin-nav__item" data-tab="reservations">
+            예약 취소
+          </button>
+          <button class="admin-nav__item" data-tab="seatList">좌석 금지</button>
+        </nav>
+        <a class="admin-sidebar__link" href="index.html">키오스크로 이동 →</a>
+      </aside>
+
+      <main class="admin-main">
+        <header class="admin-header">
+          <h1 class="admin-header__title" id="pageTitle">스케줄 관리</h1>
+          <p class="admin-header__date" id="adminDate"></p>
+        </header>
+
+        <!-- 스케줄 관리 -->
+        <section class="admin-panel admin-panel--active" data-panel="schedule">
+          <div class="admin-toolbar">
+            <p class="admin-toolbar__desc">
+              영화별 상영 요일·시간을 관리합니다. 변경 사항은 키오스크에 즉시
+              반영됩니다.
+            </p>
+            <button class="btn btn--outline" id="btnResetMovies">
+              기본 스케줄 복원
+            </button>
+          </div>
+          <div class="schedule-list" id="scheduleList"></div>
+        </section>
+
+        <!-- 방문인원 통계 -->
+        <section class="admin-panel" data-panel="stats">
+          <div class="admin-toolbar">
+            <label class="filter-label">
+              날짜 필터
+              <input type="date" class="filter-input" id="statsDateFilter" />
+            </label>
+            <button class="btn btn--outline" id="btnStatsAll">전체 보기</button>
+          </div>
+
+          <div class="stat-cards" id="statCards"></div>
+
+          <div class="admin-grid">
+            <div class="admin-card">
+              <h3 class="admin-card__title">날짜별 방문인원</h3>
+              <div class="admin-table-wrap" id="statsByDate"></div>
+            </div>
+            <div class="admin-card">
+              <h3 class="admin-card__title">영화별 방문인원</h3>
+              <div class="admin-table-wrap" id="statsByMovie"></div>
+            </div>
+          </div>
+
+          <div class="admin-card">
+            <h3 class="admin-card__title">최근 예약 내역</h3>
+            <div class="admin-table-wrap" id="recentLogs"></div>
+          </div>
+        </section>
+
+        <!-- 예약 취소 -->
+        <section class="admin-panel" data-panel="reservations">
+          <div class="admin-toolbar">
+            <p class="admin-toolbar__desc">
+              예약된 좌석을 개별 또는 회차 전체 취소할 수 있습니다.
+            </p>
+            <button class="btn btn--outline" id="btnRefreshReservations">
+              새로고침
+            </button>
+          </div>
+          <div class="reservation-list" id="reservationList"></div>
+          <p class="empty-msg" id="reservationEmpty" hidden>
+            현재 예약된 좌석이 없습니다.
+          </p>
+        </section>
+
+        <section class="admin-panel" data-panel="seatList">
+          <div class="admin-toolbar">
+            <p class="admin-toolbar__desc">
+              좌석을 클릭하면 금지/해제됩니다. 금지된 좌석은 모든 회차에서 선택할 수 없습니다.
+            </p>
+            <button class="btn btn--outline" id="btnClearBans">금지 전체 해제</button>
+          </div>
+
+          <div class="ban-legend">
+            <span><i class="ban-legend__box ban-legend__box--normal"></i> 이용 가능</span>
+            <span><i class="ban-legend__box ban-legend__box--banned"></i> 금지 좌석</span>
+            <span><i class="ban-legend__box ban-legend__box--reserved"></i> 예약됨</span>
+          </div>
+
+          <div class="admin-card admin-card--seatmap">
+            <div class="admin-screen-bar">SCREEN</div>
+            <div class="admin-seat-map" id="adminSeatMap"></div>
+          </div>
+
+          <div class="admin-card">
+            <h3 class="admin-card__title">금지 좌석 목록 (<span id="banCount">0</span>석)</h3>
+            <div class="seat-tags" id="bannedList"></div>
+            <p class="empty-msg" id="bannedEmpty">금지된 좌석이 없습니다.</p>
+          </div>
+        </section>
+      </main>
+    </div>
+
+    <div class="toast" id="toast" hidden></div>
+
+    <script src="js/movieStore.js"></script>
+    <script src="js/data.js"></script>
+    <script src="js/seatStore.js"></script>
+    <script src="js/admin.js"></script>
+  </body>
+</html>
