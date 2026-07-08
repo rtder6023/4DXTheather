@@ -557,7 +557,7 @@ body {
 
 .seat-btn--unavailable {
   background: var(--seat-unavailable);
-  color: #ccc;
+  color: #cccccca9;
   cursor: not-allowed;
   position: relative;
 }
@@ -566,7 +566,7 @@ body {
   content: "✕";
   position: absolute;
   font-size: 14px;
-  color: #aaa;
+  color: #fdfdfd;
 }
 
 .seat-btn--selected {
